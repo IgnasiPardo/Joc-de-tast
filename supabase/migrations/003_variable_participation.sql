@@ -45,7 +45,7 @@ alter table public.v2_sessions enable row level security;
 alter table public.v2_players enable row level security;
 alter table public.v2_rounds enable row level security;
 alter table public.v2_responses enable row level security;
-revoke all on public.v2_sessions,public.v2_players,public.v2_rounds,public.v2_responses from anon,authenticated;
+revoke all on public.v2_sessions,public.v2_players,public.v2_rounds,public.v2_responses from public,anon,authenticated;
 -- Participants are frozen at the start of each round.
 create table public.v2_round_players (
  session_id uuid not null,
@@ -90,7 +90,7 @@ begin
  insert into public.v2_round_players(session_id,round_id,player_id)
  select p_session,r,id from public.v2_players where session_id=p_session and id=any(p_players);
  return r;
-end $;
+end $$;
 create function public.v2_confirm_response(p_round uuid,p_values jsonb,p_price integer,p_winery boolean default false) returns void language plpgsql security definer set search_path = '' as $$
 declare s uuid; p uuid; q jsonb; st text; org uuid;
 begin
