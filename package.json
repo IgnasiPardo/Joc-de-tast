@@ -12,7 +12,8 @@
     "next": "^16.0.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
-    "@supabase/supabase-js": "^2.80.0"
+    "@supabase/supabase-js": "^2.80.0",
+    "qrcode.react": "4.2.0"
   },
   "devDependencies": {
     "typescript": "^5.9.0",
